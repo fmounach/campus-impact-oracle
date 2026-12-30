@@ -88,7 +88,7 @@ Les calculs respecteront trois précautions.
 
 Les scripts seront préparés pour un schéma Oracle vide, puis exécutés dans cet ordre.
 
-1. `01_schema.sql` — création des tables et des contraintes.
-2. `02_data.sql` — insertion d’au moins 100 lignes entièrement fictives, avec des valeurs manquantes et des parents sans correspondance.
+1. `01_schema.sql` : création des tables et des contraintes.
+2. `02_data.sql` : insertion d’au moins 100 lignes entièrement fictives, avec des valeurs manquantes et des parents sans correspondance.
 3. `03_queries.sql` — dix questions métier et leurs requêtes, avec résultats à documenter après exécution.
 4. `04_transaction.sql` — démonstration commentée de la correction d’une erreur dans une transaction.
