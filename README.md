@@ -6,7 +6,7 @@ CampusImpact est un projet de base de données Oracle destiné à l’ADEI et au
 
 Le modèle rapproche les dépenses engagées, les présences réelles et les avis recueillis. Il permettra aussi de comparer le financement demandé à l’aide accordée par l’ADEI et de repérer les écarts par rapport au budget prévisionnel.
 
-**État du projet** : Le modèle conceptuel de données (MCD) est validé. Le modèle relationnel, les scripts Oracle et les tests restent à réaliser. Aucune exécution SQL n’est encore possible.
+**État du projet** : Le modèle conceptuel de données (MCD) et le modèle logique de données (MLD) sont validés. Les scripts Oracle et les tests restent à réaliser.
 
 ## Modèle conceptuel de données
 
@@ -39,7 +39,34 @@ flowchart TB
 | PARTICIPATION | Un participant peut s’inscrire à zéro à plusieurs événements. Un événement peut avoir zéro à plusieurs inscrits. Une seule inscription est admise par couple participant–événement. |
 | GENERER | Un événement peut avoir zéro à plusieurs opérations financières. Chaque opération concerne exactement un événement. |
 
-Les quatre entités et les deux associations plusieurs-à-plusieurs donneront **six tables**. Chaque opération étant liée à un seul événement, une référence à cet événement suffira pour représenter `GENERER`.
+## Modèle logique de données
+
+Le MLD comprend **six tables, six clés primaires (PK) et cinq clés étrangères (FK)**. Les quatre entités donnent chacune une table. Les deux associations plusieurs-à-plusieurs donnent les tables `ORGANISATION` et `PARTICIPATION`.
+
+| Table | Clé primaire | Autres colonnes |
+| --- | --- | --- |
+| `CLUB` | `id_club` | nom_club, domaine, date_creation |
+| `EVENEMENT` | `id_evenement` | nom_evenement, type_evenement, date_debut, date_fin, lieu_principal, ouvert_externes, budget_previsionnel, montant_demande, montant_accorde |
+| `PARTICIPANT` | `id_participant` | nom, prenom, type_participant, etablissement, filiere |
+| `OPERATION_FINANCIERE` | `id_operation` | nature, montant, date_operation, categorie, libelle, tiers, statut, id_evenement |
+| `ORGANISATION` | `(id_club, id_evenement)` | Aucune |
+| `PARTICIPATION` | `(id_participant, id_evenement)` | date_inscription, presence, note_satisfaction, commentaire |
+
+### Clés étrangères et règles d’intégrité
+
+| Clé étrangère | Clé référencée |
+| --- | --- |
+| `OPERATION_FINANCIERE.id_evenement` | `EVENEMENT.id_evenement` |
+| `ORGANISATION.id_club` | `CLUB.id_club` |
+| `ORGANISATION.id_evenement` | `EVENEMENT.id_evenement` |
+| `PARTICIPATION.id_participant` | `PARTICIPANT.id_participant` |
+| `PARTICIPATION.id_evenement` | `EVENEMENT.id_evenement` |
+
+L’association `GENERER` se traduit par la clé étrangère `OPERATION_FINANCIERE.id_evenement`. La contrainte `NOT NULL` impose de renseigner l’événement et la clé étrangère vérifie son existence. Plusieurs opérations peuvent référencer le même événement.
+
+Dans chaque table associative, les deux clés étrangères forment ensemble la clé primaire. Chaque couple est unique. Un événement peut ainsi avoir plusieurs clubs organisateurs, et une personne peut s’inscrire à plusieurs événements sans pouvoir s’inscrire deux fois au même.
+
+**Point à vérifier lors de l’implémentation** — Les clés étrangères seules ne garantissent pas que chaque événement possède au moins un club organisateur. Cette règle nécessitera un contrôle complémentaire.
 
 ## Choix de conception
 
