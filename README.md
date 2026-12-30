@@ -6,7 +6,7 @@ CampusImpact est un projet de base de données Oracle destiné à l’ADEI et au
 
 Le modèle rapproche les dépenses engagées, les présences réelles et les avis recueillis. Il permettra aussi de comparer le financement demandé à l’aide accordée par l’ADEI et de repérer les écarts par rapport au budget prévisionnel.
 
-**État du projet** — Le modèle conceptuel de données (MCD) est validé. Le modèle relationnel, les scripts Oracle et les tests restent à réaliser. Aucune exécution SQL n’est encore possible.
+**État du projet** : Le modèle conceptuel de données (MCD) est validé. Le modèle relationnel, les scripts Oracle et les tests restent à réaliser. Aucune exécution SQL n’est encore possible.
 
 ## Modèle conceptuel de données
 
